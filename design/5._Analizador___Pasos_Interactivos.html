@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploración de Ojos — Entiende tu Mirada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e9aadf87a19cc56d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AC2B5B',
+        'on-primary': '#FFFFFF',
+        'fondo-marfil-rosado': '#FFF8F5',
+        'blanco': '#FFFFFF',
+        'rosa-suave': '#FFF0F3',
+        'rosa-frambuesa': '#D94F7D',
+        'on-rosa-frambuesa': '#390018',
+        'coral': '#F47F72',
+        'on-coral': '#410001',
+        'ciruela-oscuro': '#612342',
+        'on-ciruela-oscuro': '#FFFFFF',
+        'champagne': '#F5D9A9',
+        'on-champagne': '#261900',
+        'surface': '#FFF8F5',
+        'on-surface': '#3B0323',
+        'surface-container': '#FFFFFF',
+        'surface-container-soft': '#FFF0F3',
+        'on-surface-variant': '#574146',
+        'outline': '#8A7176',
+        'outline-variant': '#EDDFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'callout-reveal': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'callout-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'callout-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl mx-auto px-page-margin py-gutter-lg gap-gutter-md">
+
+    <!-- Cabecera con progreso -->
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button id="header-back-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver al paso anterior" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-soft transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <span id="step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">
+          Paso 1 de 5
+        </span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-bar-wrap">
+        <div id="progress-fill" class="h-full bg-primary rounded-full transition-all duration-surface-enter" style="width: 20%;"></div>
+      </div>
+    </header>
+
+    <!-- Título y explicación del paso -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 id="step-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+        A. Forma general del ojo
+      </h1>
+      <p id="step-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        Mira al frente con el rostro relajado. Toca los puntos del diagrama para reconocer qué observar.
+      </p>
+    </section>
+
+    <!-- Diagrama educativo interactivo con hotspots -->
+    <section class="bg-surface-container rounded-md border border-outline-variant p-gutter-md shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ciruela-oscuro uppercase tracking-wider">
+          Diagrama anatómico interactivo
+        </span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Toca un punto
+        </span>
+      </div>
+
+      <!-- Lienzo del diagrama SVG + botones hotspot táctiles (>=44px) -->
+      <div id="diagram-stage" class="relative w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant overflow-hidden flex items-center justify-center">
+        <!-- SVG anatómico limpio generado según el paso -->
+        <svg id="eye-svg" viewBox="0 0 360 200" class="w-full h-full" aria-hidden="true">
+          <!-- Ceja suave -->
+          <path d="M58 58 Q150 28 292 56" fill="none" class="stroke-outline" stroke-width="3" stroke-linecap="round" opacity="0.55"></path>
+          <!-- Pliegue / cuenca -->
+          <path d="M74 92 Q178 52 284 94" fill="none" class="stroke-rosa-frambuesa" stroke-width="2" stroke-dasharray="5 4"></path>
+          <!-- Párpado superior e inferior -->
+          <path d="M72 114 Q178 66 286 112 Q178 152 72 114 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2.5" stroke-linejoin="round"></path>
+          <!-- Iris y pupila -->
+          <circle cx="178" cy="112" r="24" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.5" opacity="0.7"></circle>
+          <circle cx="178" cy="112" r="10" class="fill-ciruela-oscuro"></circle>
+          <!-- Línea de referencia eje -->
+          <line x1="56" y1="113" x2="302" y2="113" class="stroke-outline" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"></line>
+        </svg>
+
+        <!-- Contenedor de hotspots dinámicos -->
+        <div id="hotspots-layer" class="absolute inset-0">
+          <!-- Hotspot 1: Lagrimal -->
+          <button type="button" data-hotspot="0" aria-label="Lagrimal interno" class="hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" style="left: 20%; top: 57%;">
+            <span class="w-5 h-5 rounded-full bg-primary border-2 border-blanco shadow-sm transition-transform duration-state-change"></span>
+          </button>
+          <!-- Hotspot 2: Centro del párpado -->
+          <button type="button" data-hotspot="1" aria-label="Curvatura superior" class="hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" style="left: 50%; top: 40%;">
+            <span class="w-5 h-5 rounded-full bg-primary border-2 border-blanco shadow-sm transition-transform duration-state-change"></span>
+          </button>
+          <!-- Hotspot 3: Comisura externa -->
+          <button type="button" data-hotspot="2" aria-label="Comisura externa" class="hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" style="left: 80%; top: 56%;">
+            <span class="w-5 h-5 rounded-full bg-primary border-2 border-blanco shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta breve de explicación del hotspot -->
+      <div id="hotspot-callout" class="rounded-DEFAULT bg-surface-container-soft border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">touch_app</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <p id="callout-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Explora los puntos del diagrama
+          </p>
+          <p id="callout-body" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Toca cualquiera de los círculos para ver una guía rápida sobre qué observar en esa zona.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selección de características -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+          ¿Qué notas en tus ojos?
+        </h2>
+        <span id="multi-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Pueden coexistir
+        </span>
+      </div>
+
+      <div id="options-list" class="grid grid-cols-1 gap-gutter-sm" role="group" aria-label="Opciones del paso actual">
+        <!-- Opciones inyectadas por JS según el paso -->
+      </div>
+    </section>
+
+    <!-- Botones de navegación del flujo -->
+    <footer class="mt-auto pt-gutter-sm grid grid-cols-2 gap-gutter-md">
+      <!-- COMPONENT: button-secondary -->
+      <button id="prev-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface-container text-primary border border-outline-variant hover:bg-surface-container-soft transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Anterior</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-ciruela-oscuro transition-colors duration-state-change">
+        <span id="next-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Continuar</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var steps = [
+        {
+          key: 'forma',
+          title: 'A. Forma general del ojo',
+          desc: 'Mira al frente con el rostro relajado. Toca los puntos del diagrama para observar la silueta del ojo.',
+          multiHint: 'Orientativo',
+          unsureOption: 'No estoy segura',
+          svg: '<path d="M58 58 Q150 28 292 56" fill="none" class="stroke-outline" stroke-width="3" stroke-linecap="round" opacity="0.5" />' +
+               '<path d="M72 114 Q178 66 286 112 Q178 152 72 114 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2.5" stroke-linejoin="round" />' +
+               '<circle cx="178" cy="112" r="24" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.5" opacity="0.7" />' +
+               '<circle cx="178" cy="112" r="10" class="fill-ciruela-oscuro" />' +
+               '<line x1="56" y1="113" x2="302" y2="113" class="stroke-outline" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />',
+          hotspots: [
+            { x: '20%', y: '57%', label: 'Lagrimal interno', title: 'Silueta de los extremos', body: 'En un ojo almendrado los extremos se afinan suavemente hacia ambos lados; en uno redondo el contorno se ve más curvo y abierto.' },
+            { x: '50%', y: '40%', label: 'Curvatura superior', title: 'Iris y blanco del ojo', body: 'Observa si el borde superior e inferior cubren ligeramente el iris (almendrado) o si se ve blanco alrededor del iris (redondo).' },
+            { x: '80%', y: '56%', label: 'Comisura externa', title: 'Proporción horizontal', body: 'Si notas una proporción distinta o intermedia entre ambas formas, puedes elegir «Otra forma» o «No estoy segura».' }
+          ],
+          options: [
+            'Almendrado',
+            'Redondo',
+            'Otra forma',
+            'No estoy segura'
+          ]
+        },
+        {
+          key: 'parpado',
+          title: 'B. Características del párpado',
+          desc: 'Con los ojos abiertos mirando al frente, compara cómo se comporta tu pliegue y cuánto párpado móvil se ve.',
+          multiHint: 'Puedes elegir varias si coexisten',
+          unsureOption: 'No estoy segura',
+          svg: '<g transform="translate(10,20)">' +
+               '<text x="55" y="18" text-anchor="middle" class="fill-ciruela-oscuro font-mono" style="font-size:10px;">Pliegue visible</text>' +
+               '<path d="M12 68 Q55 40 98 68 Q55 88 12 68 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<path d="M16 50 Q55 28 94 50" fill="none" class="stroke-primary" stroke-width="2" />' +
+               '<circle cx="55" cy="68" r="10" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" />' +
+               '</g>' +
+               '<g transform="translate(125,20)">' +
+               '<text x="55" y="18" text-anchor="middle" class="fill-ciruela-oscuro font-mono" style="font-size:10px;">Encapotado</text>' +
+               '<path d="M12 68 Q55 44 98 68 Q55 88 12 68 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<path d="M12 46 Q55 58 98 56" fill="none" class="stroke-rosa-frambuesa" stroke-width="2.5" stroke-dasharray="4 3" />' +
+               '<circle cx="55" cy="68" r="10" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" />' +
+               '</g>' +
+               '<g transform="translate(240,20)">' +
+               '<text x="55" y="18" text-anchor="middle" class="fill-ciruela-oscuro font-mono" style="font-size:10px;">Monólido</text>' +
+               '<path d="M12 68 Q55 44 98 68 Q55 88 12 68 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<path d="M22 40 Q55 34 88 40" fill="none" class="stroke-outline" stroke-width="1.5" opacity="0.4" />' +
+               '<circle cx="55" cy="68" r="10" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" />' +
+               '</g>',
+          hotspots: [
+            { x: '18%', y: '34%', label: 'Párpado con pliegue visible', title: 'Párpado con pliegue visible', body: 'El pliegue se dibuja claramente por encima del párpado móvil y deja ver espacio sobre las pestañas al mirar al frente.' },
+            { x: '50%', y: '38%', label: 'Párpado encapotado', title: 'Párpado encapotado', body: 'La piel superior cae sobre el pliegue al abrir el ojo, ocultando parte o casi todo el párpado móvil.' },
+            { x: '82%', y: '38%', label: 'Párpado monólido', title: 'Párpado monólido', body: 'Superficie continua y lisa sin un pliegue definido en la cuenca. También puede combinarse con poco espacio visible.' }
+          ],
+          options: [
+            'Párpado con pliegue visible',
+            'Párpado encapotado',
+            'Párpado monólido (sin pliegue visible definido)',
+            'Poco espacio visible en el párpado móvil',
+            'No estoy segura'
+          ]
+        },
+        {
+          key: 'profundidad',
+          title: 'C. Profundidad visual',
+          desc: 'Compara en el diagrama si el ojo se percibe más hundido bajo el hueso de la ceja o más proyectado.',
+          multiHint: 'Orientativo',
+          unsureOption: 'No estoy segura',
+          svg: '<g transform="translate(18,22)">' +
+               '<text x="72" y="16" text-anchor="middle" class="fill-ciruela-oscuro font-mono" style="font-size:10px;">Ojos profundos</text>' +
+               '<path d="M24 34 Q72 24 120 38" fill="none" class="stroke-ciruela-oscuro" stroke-width="3" stroke-linecap="round" />' +
+               '<path d="M30 60 Q72 48 114 60" fill="none" class="stroke-rosa-frambuesa" stroke-width="2" stroke-dasharray="3 3" />' +
+               '<path d="M28 84 Q72 64 116 84 Q72 104 28 84 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<circle cx="72" cy="84" r="12" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" opacity="0.6" />' +
+               '</g>' +
+               '<line x1="180" y1="24" x2="180" y2="165" class="stroke-outline-variant" stroke-width="1.5" />' +
+               '<g transform="translate(196,22)">' +
+               '<text x="72" y="16" text-anchor="middle" class="fill-ciruela-oscuro font-mono" style="font-size:10px;">Ojos prominentes</text>' +
+               '<path d="M24 38 Q72 28 120 40" fill="none" class="stroke-outline" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />' +
+               '<path d="M26 84 Q72 52 118 84 Q72 114 26 84 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2.5" />' +
+               '<circle cx="72" cy="84" r="17" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.5" />' +
+               '</g>',
+          hotspots: [
+            { x: '25%', y: '44%', label: 'Ojos profundos', title: 'Ojos profundos', body: 'El hueso de la ceja sobresale ligeramente y genera una sombra natural sobre la cuenca; el ojo se ve más recogido.' },
+            { x: '75%', y: '53%', label: 'Ojos prominentes', title: 'Ojos prominentes', body: 'El párpado móvil tiene volumen redondeado hacia adelante y capta más luz al mirar de frente.' }
+          ],
+          options: [
+            'Ojos profundos',
+            'Ojos prominentes',
+            'No estoy segura'
+          ]
+        },
+        {
+          key: 'direccion',
+          title: 'D. Dirección visual de los extremos',
+          desc: 'Imagina una línea recta horizontal desde el lagrimal hacia la esquina exterior de tu ojo.',
+          multiHint: 'Orientativo',
+          unsureOption: 'Dirección neutra o no estoy segura',
+          svg: '<path d="M58 58 Q150 28 292 56" fill="none" class="stroke-outline" stroke-width="3" stroke-linecap="round" opacity="0.55" />' +
+               '<path d="M74 114 Q178 72 286 102 Q178 144 74 114 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2.5" stroke-linejoin="round" />' +
+               '<circle cx="178" cy="110" r="22" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.5" opacity="0.7" />' +
+               '<circle cx="178" cy="110" r="9" class="fill-ciruela-oscuro" />' +
+               '<line x1="56" y1="114" x2="304" y2="114" class="stroke-primary" stroke-width="1.5" stroke-dasharray="4 3" />',
+          hotspots: [
+            { x: '21%', y: '57%', label: 'Punto de referencia interno', title: 'Altura del lagrimal', body: 'Toma el lagrimal interno como punto de partida horizontal.' },
+            { x: '80%', y: '51%', label: 'Extremo exterior', title: 'Comparación con la línea', body: 'Si la esquina externa queda por encima de esa línea, es ascendente; si queda por debajo, descendente.' }
+          ],
+          options: [
+            'Extremos ligeramente ascendentes',
+            'Extremos ligeramente descendentes',
+            'Dirección neutra o no estoy segura'
+          ]
+        },
+        {
+          key: 'espacio',
+          title: 'E. Espacio entre los ojos',
+          desc: 'Compara de forma aproximada el ancho de un ojo con el espacio que hay entre ambos lagrimales.',
+          multiHint: 'Orientativo',
+          unsureOption: 'Separación intermedia o no estoy segura',
+          svg: '<path d="M38 106 Q86 76 134 106 Q86 132 38 106 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<circle cx="86" cy="106" r="14" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" opacity="0.7" />' +
+               '<path d="M226 106 Q274 76 322 106 Q274 132 226 106 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2" />' +
+               '<circle cx="274" cy="106" r="14" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" opacity="0.7" />' +
+               '<line x1="136" y1="106" x2="224" y2="106" class="stroke-primary" stroke-width="2" stroke-dasharray="4 3" />',
+          hotspots: [
+            { x: '50%', y: '53%', label: 'Distancia central', title: 'Espacio del puente nasal', body: 'Si cabe aproximadamente un ojo entre ambos lagrimales, la separación es intermedia.' },
+            { x: '24%', y: '53%', label: 'Ancho del ojo', title: 'Referencia orientativa', body: 'Si el espacio central parece mayor al ancho de tu ojo es amplio; si parece menor, es cercano.' }
+          ],
+          options: [
+            'Separación aparentemente amplia',
+            'Separación aparentemente cercana',
+            'Separación intermedia o no estoy segura'
+          ]
+        }
+      ];
+
+      var state = {
+        forma: ['Almendrado'],
+        parpado: ['Párpado con pliegue visible'],
+        profundidad: ['No estoy segura'],
+        direccion: ['Dirección neutra o no estoy segura'],
+        espacio: ['Separación intermedia o no estoy segura']
+      };
+
+      try {
+        var saved = window.localStorage.getItem('automaquillaje_eye_profile');
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          Object.keys(state).forEach(function (k) {
+            if (Array.isArray(parsed[k]) && parsed[k].length > 0) {
+              state[k] = parsed[k];
+            } else if (typeof parsed[k] === 'string' && parsed[k]) {
+              state[k] = [parsed[k]];
+            }
+          });
+        }
+      } catch (e) {}
+
+      var currentStep = 0;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var reqStep = parseInt(params.get('step'), 10);
+        if (!isNaN(reqStep) && reqStep >= 1 && reqStep <= 5) {
+          currentStep = reqStep - 1;
+        }
+      } catch (e) {}
+
+      var stepCounterEl = document.getElementById('step-counter');
+      var progressWrapEl = document.getElementById('progress-bar-wrap');
+      var progressFillEl = document.getElementById('progress-fill');
+      var titleEl = document.getElementById('step-title');
+      var descEl = document.getElementById('step-desc');
+      var multiHintEl = document.getElementById('multi-hint');
+      var eyeSvgEl = document.getElementById('eye-svg');
+      var hotspotsLayer = document.getElementById('hotspots-layer');
+      var calloutTitle = document.getElementById('callout-title');
+      var calloutBody = document.getElementById('callout-body');
+      var optionsList = document.getElementById('options-list');
+      var prevBtn = document.getElementById('prev-btn');
+      var headerBackBtn = document.getElementById('header-back-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var nextBtnLabel = document.getElementById('next-btn-label');
+
+      function saveState() {
+        try {
+          window.localStorage.setItem('automaquillaje_eye_profile', JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function toggleOption(step, opt) {
+        var current = state[step.key] || [];
+        if (opt === step.unsureOption) {
+          state[step.key] = [opt];
+        } else {
+          var withoutUnsure = current.filter(function (item) { return item !== step.unsureOption; });
+          var idx = withoutUnsure.indexOf(opt);
+          if (idx > -1) {
+            withoutUnsure.splice(idx, 1);
+            state[step.key] = withoutUnsure.length > 0 ? withoutUnsure : [step.unsureOption];
+          } else {
+            withoutUnsure.push(opt);
+            state[step.key] = withoutUnsure;
+          }
+        }
+        saveState();
+        renderStep();
+      }
+
+      function renderStep() {
+        var step = steps[currentStep];
+        var stepNum = currentStep + 1;
+        stepCounterEl.textContent = 'Paso ' + stepNum + ' de 5';
+        progressWrapEl.setAttribute('aria-valuenow', String(stepNum));
+        progressFillEl.style.width = (stepNum * 20) + '%';
+        titleEl.textContent = step.title;
+        descEl.textContent = step.desc;
+        multiHintEl.textContent = step.multiHint;
+        eyeSvgEl.innerHTML = step.svg;
+        nextBtnLabel.textContent = stepNum === 5 ? 'Ver resumen' : 'Continuar';
+
+        calloutTitle.textContent = 'Explora los puntos del diagrama';
+        calloutBody.textContent = 'Toca cualquiera de los círculos para ver una guía rápida sobre qué observar en esa zona.';
+
+        hotspotsLayer.innerHTML = '';
+        step.hotspots.forEach(function (hs) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', hs.label);
+          btn.className = 'hotspot-btn absolute -translate-x-1/2 -translate-y-1/2 w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          btn.style.left = hs.x;
+          btn.style.top = hs.y;
+          var dot = document.createElement('span');
+          dot.className = 'w-5 h-5 rounded-full bg-primary border-2 border-blanco shadow-sm transition-transform duration-state-change';
+          btn.appendChild(dot);
+
+          btn.addEventListener('click', function () {
+            hotspotsLayer.querySelectorAll('span').forEach(function (d) {
+              d.classList.remove('bg-champagne', 'border-ciruela-oscuro', 'scale-125');
+              d.classList.add('bg-primary', 'border-blanco');
+            });
+            dot.classList.remove('bg-primary', 'border-blanco');
+            dot.classList.add('bg-champagne', 'border-ciruela-oscuro', 'scale-125');
+            calloutTitle.textContent = hs.title;
+            calloutBody.textContent = hs.body;
+          });
+          hotspotsLayer.appendChild(btn);
+        });
+
+        optionsList.innerHTML = '';
+        var selectedArr = state[step.key] || [];
+        step.options.forEach(function (opt) {
+          var isSelected = selectedArr.indexOf(opt) > -1;
+          var isUnsure = opt === step.unsureOption;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.className = 'w-full min-h-[48px] px-gutter-md py-gutter-sm rounded-DEFAULT border text-left flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ' +
+            (isSelected
+              ? 'bg-surface-container-soft border-primary text-on-surface'
+              : 'bg-surface-container border-outline-variant text-on-surface hover:bg-surface-container-soft/50');
+
+          var labelSpan = document.createElement('span');
+          labelSpan.className = 'font-body text-body-md' + (isSelected ? ' font-bold' : '');
+          labelSpan.textContent = opt;
+
+          var iconSpan = document.createElement('span');
+          iconSpan.className = 'material-symbols-outlined text-[20px] ' + (isSelected ? 'text-primary' : 'text-outline');
+          iconSpan.setAttribute('aria-hidden', 'true');
+          if (isUnsure) {
+            iconSpan.textContent = isSelected ? 'radio_button_checked' : 'radio_button_unchecked';
+          } else {
+            iconSpan.textContent = isSelected ? 'check_box' : 'check_box_outline_blank';
+          }
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(iconSpan);
+
+          btn.addEventListener('click', function () {
+            toggleOption(step, opt);
+          });
+
+          optionsList.appendChild(btn);
+        });
+      }
+
+      function goBack() {
+        if (currentStep > 0) {
+          currentStep--;
+          renderStep();
+        } else {
+          window.location.href = '../analizador-intro/AnalizadorIntro.html';
+        }
+      }
+
+      prevBtn.addEventListener('click', goBack);
+      headerBackBtn.addEventListener('click', goBack);
+
+      nextBtn.addEventListener('click', function () {
+        saveState();
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          renderStep();
+        } else {
+          window.location.href = '../analizador-resumen/AnalizadorResumen.html';
+        }
+      });
+
+      renderStep();
+    })();
+  </script>
+
+
+</body></html>

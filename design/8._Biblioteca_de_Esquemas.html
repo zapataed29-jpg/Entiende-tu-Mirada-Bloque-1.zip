@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de esquemas — Entiende tu Mirada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e9aadf87a19cc56d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AC2B5B',
+        'on-primary': '#FFFFFF',
+        'fondo-marfil-rosado': '#FFF8F5',
+        'blanco': '#FFFFFF',
+        'rosa-suave': '#FFF0F3',
+        'rosa-frambuesa': '#D94F7D',
+        'on-rosa-frambuesa': '#390018',
+        'coral': '#F47F72',
+        'on-coral': '#410001',
+        'ciruela-oscuro': '#612342',
+        'on-ciruela-oscuro': '#FFFFFF',
+        'champagne': '#F5D9A9',
+        'on-champagne': '#261900',
+        'surface': '#FFF8F5',
+        'on-surface': '#3B0323',
+        'surface-container': '#FFFFFF',
+        'surface-container-soft': '#FFF0F3',
+        'on-surface-variant': '#574146',
+        'outline': '#8A7176',
+        'outline-variant': '#EDDFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'callout-reveal': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'callout-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'callout-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-5xl mx-auto pb-24 md:pb-gutter-xl">
+
+    <!-- Encabezado -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md border-b border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-primary uppercase tracking-wider">
+          23 espacios de aprendizaje
+        </span>
+        <button id="toggle-my-analysis" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-ciruela-oscuro hover:border-primary transition-colors duration-state-change font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span>Mostrar relacionados con mi análisis</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+          Biblioteca de esquemas
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Explora, comprende y adapta las técnicas a tus ojos
+        </p>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Panel de filtros -->
+      <section class="bg-surface-container rounded-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-md" aria-label="Filtros de la biblioteca">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Filtrar aprendizaje
+          </span>
+          <button id="clear-filters-btn" type="button" class="font-label text-label-sm text-primary hover:underline">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <!-- Filtro 1: Características de los ojos (lógica O) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant uppercase">
+            Características (lógica O)
+          </span>
+          <div id="trait-chips" class="flex flex-wrap gap-gutter-xs">
+            <button type="button" data-trait="almendrados" aria-pressed="false" class="trait-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+              Ojos almendrados
+            </button>
+            <button type="button" data-trait="encapotado" aria-pressed="false" class="trait-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+              Párpado encapotado
+            </button>
+            <button type="button" data-trait="profundos" aria-pressed="false" class="trait-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+              Ojos profundos
+            </button>
+            <button type="button" data-trait="descendente" aria-pressed="false" class="trait-chip min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+              Dirección descendente
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros 2 y 3 (lógica Y) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-topic" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant uppercase">
+              Tema educativo
+            </label>
+            <select id="filter-topic" class="w-full min-h-[44px] px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="all">Todos los temas</option>
+              <option value="1">Anatomía y zonas del ojo</option>
+              <option value="2">Zonas de aplicación de sombras</option>
+              <option value="3">Distribución de luces y sombras</option>
+              <option value="4">Profundidad visual</option>
+              <option value="5">Transiciones</option>
+              <option value="6">Integración de colores</option>
+              <option value="7">Técnicas de aplicación</option>
+              <option value="8">Adaptaciones según características</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="filter-need" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant uppercase">
+              Necesidad de aprendizaje
+            </label>
+            <select id="filter-need" class="w-full min-h-[44px] px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="all">Cualquier necesidad</option>
+              <option value="estructura">Comprender estructura</option>
+              <option value="difuminado">Mejorar difuminado</option>
+              <option value="parpado">Adaptar a mi párpado</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado vacío cuando no hay resultados -->
+      <section id="empty-state" class="hidden bg-surface-container rounded-md border border-outline-variant p-gutter-xl text-center flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">search_off</span>
+        <div class="flex flex-col gap-gutter-xs max-w-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            No hay esquemas con esa combinación
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Prueba quitando alguno de los filtros de tema, necesidad o características para volver a ver los 23 espacios de aprendizaje.
+          </p>
+        </div>
+        <button id="reset-empty-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-ciruela-oscuro transition-colors duration-state-change">
+          Restablecer filtros
+        </button>
+      </section>
+
+      <!-- Lista de los 8 ejes (23 fichas) -->
+      <section id="axes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+
+        <!-- Eje 1 (3 fichas) — Diagrama anatómico -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="1" data-traits="almendrados,encapotado,profundos,descendente" data-needs="estructura,parpado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 01</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant flex items-center justify-center p-gutter-sm">
+              <svg viewBox="0 0 240 120" class="w-full h-full" aria-hidden="true">
+                <path d="M36 66 Q120 26 204 66 Q120 98 36 66 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+                <path d="M48 44 Q120 20 192 44" fill="none" class="stroke-rosa-frambuesa" stroke-width="2" stroke-dasharray="4 3"></path>
+                <circle cx="120" cy="64" r="16" class="fill-champagne stroke-ciruela-oscuro" stroke-width="1.2" opacity="0.7"></circle>
+                <circle cx="52" cy="66" r="3" class="fill-primary"></circle>
+                <circle cx="120" cy="40" r="3" class="fill-primary"></circle>
+                <circle cx="188" cy="66" r="3" class="fill-primary"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Anatomía y zonas del ojo
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Reconoce tus referencias reales antes de aplicar color (incluye Ficha 01, Esquema 02 y Esquema 03).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 2 (3 fichas) — Fotografía ultra fotorrealista -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="2" data-traits="almendrados,encapotado" data-needs="estructura,parpado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 02</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0r-hEL1QdInnx1YG6BsH-kl-BAQk7pL0HTAq9q0Mttrn0EinjVYrBlMjgSAIKKM-abaWZKfsMWgWSik9noySZQxvUMDQYzQB3XdfODgMWs2UFzwCG3iH6garOLGAMnjzrHQ39W-j45KV5pKh1M69h-jhNd7CRCv-_B1Nci5V5rjfP2yE6oZzgDcnuBMYrUPwdmFm9v-42-0VHxFg6Au_hWkB32ROUEnEj2SydXWOEHpOyN4bAjXPUbkXCvHX3" alt="Aplicación natural de sombras sobre piel real" class="w-full h-full object-cover object-center" data-stitch-original-src="2e3c6df4a55a7237===../../images/eje_sombras_natural.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Zonas de aplicación de sombras
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Espacios preparados para ubicar tonos base y profundidad (Esquema 04, Esquema 05 y Esquema 06).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 3 (3 fichas) — Diagrama luces y sombras -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="3" data-traits="profundos,almendrados" data-needs="estructura">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 03</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant flex items-center justify-center p-gutter-sm">
+              <svg viewBox="0 0 240 120" class="w-full h-full" aria-hidden="true">
+                <path d="M36 66 Q120 26 204 66 Q120 98 36 66 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+                <circle cx="54" cy="64" r="12" class="fill-champagne" opacity="0.85"></circle>
+                <path d="M148 46 Q186 52 200 66 Q172 78 148 74 Z" class="fill-ciruela-oscuro" opacity="0.25"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Distribución de luces y sombras
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Equilibrio entre zonas iluminadas y recogidas (Esquema 07, Esquema 08 y Esquema 09).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 4 (3 fichas) — Diagrama profundidad visual -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="4" data-traits="profundos" data-needs="estructura,parpado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 04</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant flex items-center justify-center p-gutter-sm">
+              <svg viewBox="0 0 240 120" class="w-full h-full" aria-hidden="true">
+                <path d="M26 30 Q72 20 112 32" fill="none" class="stroke-ciruela-oscuro" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M28 68 Q70 46 112 68 Q70 88 28 68 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+                <line x1="120" y1="20" x2="120" y2="100" class="stroke-outline-variant" stroke-width="1.5"></line>
+                <path d="M128 68 Q170 40 212 68 Q170 94 128 68 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Profundidad visual
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Cómo suavizar o proyectar el volumen orbital (Esquema 10, Esquema 11 y Esquema 12).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 5 (3 fichas) — Diagrama transiciones -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="5" data-traits="encapotado,almendrados" data-needs="difuminado,parpado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 05</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant flex items-center justify-center p-gutter-sm">
+              <svg viewBox="0 0 240 120" class="w-full h-full" aria-hidden="true">
+                <path d="M36 70 Q120 34 204 70 Q120 98 36 70 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+                <path d="M56 36 Q120 18 184 36" fill="none" class="stroke-primary" stroke-width="6" stroke-linecap="round" opacity="0.35"></path>
+                <path d="M68 46 Q120 30 172 46" fill="none" class="stroke-rosa-frambuesa" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Transiciones
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Degradados suaves sin cortes visibles al abrir el ojo (Esquema 13, Esquema 14 y Esquema 15).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 6 (2 fichas) — Fotografía ultra fotorrealista mujer madura -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="6" data-traits="almendrados,profundos" data-needs="difuminado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 06</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">2 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHCc7LO_uvuQh99rvnfFA6uWbYy4owkfgad2cPVij1BTtmikAhWLOPBs2JSZHJodGw8XEGrfgHfDONuML88ZuirJe65Sy6uRACS_10YXE5zc9ktWiYicoYYEbPCVIHSMLqI3ROM1B6wA7XSeQjQowMDtFWFWhiZvjfOYZtPHlaGXnIeoOBnMX5jjD_fIWJ2TiqlnL_XZW-oU0Zyqfed_7jBOnvis9iQdjsfWekxyKz710Xx2w2su-FI0QK04Hw" alt="Integración de tonos naturales en piel madura" class="w-full h-full object-cover object-top" data-stitch-original-src="ad4bf41174162df6===../../images/eje_colores_armonia.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Integración de colores
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Armonía entre matices sin saturar el párpado (Esquema 16 y Esquema 17).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 7 (3 fichas) — Diagrama técnicas de aplicación -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="7" data-traits="encapotado,descendente" data-needs="difuminado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 07</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT bg-surface-container-soft border border-outline-variant flex items-center justify-center p-gutter-sm">
+              <svg viewBox="0 0 240 120" class="w-full h-full" aria-hidden="true">
+                <path d="M36 66 Q120 26 204 66 Q120 98 36 66 Z" class="fill-blanco stroke-ciruela-oscuro" stroke-width="2"></path>
+                <path d="M150 56 Q178 46 198 40" fill="none" class="stroke-primary" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M192 38 L200 40 L196 47" fill="none" class="stroke-primary" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Técnicas de aplicación
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Dirección del pincel, presión y control de producto (Esquema 18, Esquema 19 y Esquema 20).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+        <!-- Eje 8 (3 fichas) — Fotografía ultra fotorrealista párpado encapotado/monólido -->
+        <article class="axis-card bg-surface-container rounded-md border border-outline-variant p-gutter-lg shadow-[0_4px_20px_rgba(97,35,66,0.05)] flex flex-col justify-between gap-gutter-md" data-axis="8" data-traits="encapotado,descendente,profundos" data-needs="parpado">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-xs text-primary uppercase">Eje 08</span>
+              <span class="font-mono text-mono-xs text-ciruela-oscuro bg-champagne px-gutter-sm py-gutter-xs rounded-sm">3 fichas</span>
+            </div>
+            <div class="w-full aspect-[16/9] rounded-DEFAULT overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLSl1FAlR6fpemgy6c_cQCaOr7XqBnG2f-bSnAqC8aBR26idt40CFrdgkVpITc1rSuVqmJpYsQX2AJ-kdkBsvdNuvxUWUcj-3vx0sWXOdeBvINlbp7ALR_ZFQxGtp7Xek425TTnJP5yW-Gfvx4wdwUzY3ALsoPKgn7czyZdyTsqluuIK2ME9iKSIqIiqeVBk0zT72s28gYewoDDo0HzB718QuigTaPoupJrCPy-tdG70rqA9AKkz3xCWe_FDAFSV3y10nK" alt="Adaptación realista de maquillaje para párpado encapotado" class="w-full h-full object-cover object-center" data-stitch-original-src="e8cc1024ab473771===../../images/eje_adaptacion_encapotado.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Adaptaciones según características
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Ajustes prácticos para párpados y extremos concretos (Esquema 21, Esquema 22 y Esquema 23).
+              </p>
+            </div>
+          </div>
+          <a href="../detalle-esquema/DetalleEsquema.html" class="inline-flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-surface-container-soft text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            <span>Explorar esquemas</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Navegación inferior de 5 destinos con Esquemas activa -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container border-t border-outline-variant md:static md:mt-gutter-xl md:mx-page-margin md:rounded-full md:border">
+      <div class="max-w-md md:max-w-none mx-auto grid grid-cols-5 gap-gutter-xs px-gutter-xs py-gutter-xs">
+        <a href="../inicio/Inicio.html" class="flex flex-col items-center justify-center min-h-[48px] py-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+        </a>
+        <a href="../analizador-intro/AnalizadorIntro.html" class="flex flex-col items-center justify-center min-h-[48px] py-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Analizador</span>
+        </a>
+        <a href="#esquemas" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] py-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Esquemas</span>
+        </a>
+        <a href="#practica" class="flex flex-col items-center justify-center min-h-[48px] py-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">brush</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Práctica</span>
+        </a>
+        <a href="#tutor" class="flex flex-col items-center justify-center min-h-[48px] py-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble_outline</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tutor</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var traitBtns = document.querySelectorAll('.trait-chip');
+      var topicSelect = document.getElementById('filter-topic');
+      var needSelect = document.getElementById('filter-need');
+      var clearBtn = document.getElementById('clear-filters-btn');
+      var resetEmptyBtn = document.getElementById('reset-empty-btn');
+      var myAnalysisBtn = document.getElementById('toggle-my-analysis');
+      var cards = document.querySelectorAll('.axis-card');
+      var emptyState = document.getElementById('empty-state');
+      var axesGrid = document.getElementById('axes-grid');
+
+      var selectedTraits = [];
+
+      function updateChipUI() {
+        traitBtns.forEach(function (btn) {
+          var t = btn.getAttribute('data-trait');
+          var active = selectedTraits.indexOf(t) > -1;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline-variant');
+            btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+          } else {
+            btn.classList.add('bg-surface', 'text-on-surface', 'border-outline-variant');
+            btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          }
+        });
+      }
+
+      function applyFilters() {
+        var topic = topicSelect.value;
+        var need = needSelect.value;
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var cardAxis = card.getAttribute('data-axis');
+          var cardTraits = (card.getAttribute('data-traits') || '').split(',');
+          var cardNeeds = (card.getAttribute('data-needs') || '').split(',');
+
+          var matchesTraits = selectedTraits.length === 0 || selectedTraits.some(function (t) {
+            return cardTraits.indexOf(t) > -1;
+          });
+          var matchesTopic = topic === 'all' || cardAxis === topic;
+          var matchesNeed = need === 'all' || cardNeeds.indexOf(need) > -1;
+
+          if (matchesTraits && matchesTopic && matchesNeed) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          axesGrid.classList.add('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+          axesGrid.classList.remove('hidden');
+        }
+      }
+
+      function resetAll() {
+        selectedTraits = [];
+        topicSelect.value = 'all';
+        needSelect.value = 'all';
+        myAnalysisBtn.setAttribute('aria-pressed', 'false');
+        myAnalysisBtn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        updateChipUI();
+        applyFilters();
+      }
+
+      traitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-trait');
+          var idx = selectedTraits.indexOf(t);
+          if (idx > -1) selectedTraits.splice(idx, 1);
+          else selectedTraits.push(t);
+          updateChipUI();
+          applyFilters();
+        });
+      });
+
+      topicSelect.addEventListener('change', applyFilters);
+      needSelect.addEventListener('change', applyFilters);
+      clearBtn.addEventListener('click', resetAll);
+      resetEmptyBtn.addEventListener('click', resetAll);
+
+      myAnalysisBtn.addEventListener('click', function () {
+        var isOn = myAnalysisBtn.getAttribute('aria-pressed') === 'true';
+        if (isOn) {
+          resetAll();
+          return;
+        }
+        myAnalysisBtn.setAttribute('aria-pressed', 'true');
+        myAnalysisBtn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        selectedTraits = ['almendrados', 'encapotado'];
+        updateChipUI();
+        applyFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

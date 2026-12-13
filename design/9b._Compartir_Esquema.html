@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compartir esquema — Entiende tu Mirada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e9aadf87a19cc56d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AC2B5B',
+        'on-primary': '#FFFFFF',
+        'fondo-marfil-rosado': '#FFF8F5',
+        'blanco': '#FFFFFF',
+        'rosa-suave': '#FFF0F3',
+        'rosa-frambuesa': '#D94F7D',
+        'on-rosa-frambuesa': '#390018',
+        'coral': '#F47F72',
+        'on-coral': '#410001',
+        'ciruela-oscuro': '#612342',
+        'on-ciruela-oscuro': '#FFFFFF',
+        'champagne': '#F5D9A9',
+        'on-champagne': '#261900',
+        'surface': '#FFF8F5',
+        'on-surface': '#3B0323',
+        'surface-container': '#FFFFFF',
+        'surface-container-soft': '#FFF0F3',
+        'on-surface-variant': '#574146',
+        'outline': '#8A7176',
+        'outline-variant': '#EDDFE2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'callout-reveal': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'callout-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'callout-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between max-w-md md:max-w-xl mx-auto px-page-margin py-gutter-lg gap-gutter-lg">
+
+    <!-- Cabecera de panel -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-primary uppercase tracking-wider">
+          Vista previa para compartir
+        </span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Compartir esquema
+        </h1>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <a href="../detalle-esquema/DetalleEsquema.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Cerrar vista de compartir" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-soft transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </a>
+    </header>
+
+    <!-- Tarjeta editorial compartible -->
+    <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_rgba(97,35,66,0.08)] flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-primary uppercase tracking-wider">
+          Entiende tu Mirada · Automaquillaje sin Error
+        </span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">
+          Ficha 01 / 23
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Anatomía y zonas de referencia del ojo
+        </h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Ubica tus propias zonas de referencia con los ojos abiertos mirando al frente antes de elegir color o brocha.
+        </p>
+      </div>
+
+      <div class="rounded-DEFAULT bg-surface-container-soft border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-ciruela-oscuro uppercase">
+          Zonas y técnica relacionada
+        </span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+          Párpado móvil · Cuenca natural · Párpado fijo · Lagrimal y extremo exterior
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-primary">
+          Técnica: Mapeo con ojo abierto
+        </p>
+      </div>
+
+      <div class="rounded-DEFAULT bg-champagne/40 border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-champagne uppercase">
+          Consejo de adaptación
+        </span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-champagne text-pretty">
+          Si tu párpado cubre total o parcialmente el pliegue al abrir el ojo, tu referencia de transición se ubica un poco más arriba sobre el párpado fijo, nunca escondida dentro del doblez.
+        </p>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic border-t border-outline-variant pt-gutter-sm">
+        «Las técnicas de maquillaje pueden necesitar adaptaciones según las características de cada persona. No existen reglas universales.»
+      </p>
+    </section>
+
+    <!-- Opciones de formato (prototipo visual) y privacidad -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <button id="format-png" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-ciruela-oscuro transition-colors duration-state-change inline-flex items-center justify-center gap-gutter-xs font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+          <span>Imagen PNG</span>
+        </button>
+
+        <button id="format-pdf" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-soft transition-colors duration-state-change inline-flex items-center justify-center gap-gutter-xs font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+          <span>Documento PDF</span>
+        </button>
+      </div>
+
+      <!-- Aviso de prototipo + privacidad -->
+      <div id="share-feedback" class="rounded-DEFAULT bg-surface-container-soft border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-ciruela-oscuro shrink-0 mt-0.5" aria-hidden="true">shield</span>
+        <p id="share-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          El material compartido no incluye fotografías personales, resultados del analizador, progreso ni conversaciones del tutor. (La exportación real se conectará en Google AI Studio).
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var feedback = document.getElementById('share-feedback-text');
+      document.getElementById('format-png').addEventListener('click', function () {
+        feedback.textContent = 'Vista previa en formato Imagen PNG seleccionada (prototipo visual; la descarga se conectará en Google AI Studio). No incluye datos personales ni resultados.';
+      });
+      document.getElementById('format-pdf').addEventListener('click', function () {
+        feedback.textContent = 'Vista previa en formato Documento PDF seleccionada (prototipo visual; la descarga se conectará en Google AI Studio). No incluye datos personales ni resultados.';
+      });
+    })();
+  </script>
+
+
+</body></html>

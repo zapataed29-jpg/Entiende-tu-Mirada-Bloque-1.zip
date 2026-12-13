@@ -1,0 +1,6 @@
+{
+  "name": "Entiende tu Mirada",
+  "description": "Automaquillaje sin Error — Aprende a comprender tus características y adaptar el maquillaje a ti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

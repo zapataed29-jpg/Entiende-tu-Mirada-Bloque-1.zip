@@ -1,0 +1,176 @@
+PROYECTO: ENTIENDE TU MIRADA
+Primera transferencia de diseños desde Google Stitch a Google AI Studio
+Quiero comenzar la construcción de una aplicación web funcional llamada Entiende tu Mirada, utilizando los diseños que estoy transfiriendo desde Google Stitch.
+1. Identidad oficial del proyecto
+Nombre principal: Entiende tu Mirada Marca secundaria: Automaquillaje sin Error
+Descriptor: Aprende a comprender tus características y adaptar el maquillaje a ti.
+Principio educativo: Maquillaje con criterio, no con reglas universales.
+El nombre oficial de la aplicación es Entiende tu Mirada. Automaquillaje sin Error debe aparecer únicamente como marca secundaria cuando corresponda.
+2. Contexto de esta transferencia
+Esta es la primera entrega de un proyecto que se construirá progresivamente mediante varios bloques de pantallas exportados desde Google Stitch.
+En esta primera transferencia recibirás un máximo de 16 pantallas. Posteriormente se enviarán nuevos bloques para ampliar la aplicación.
+Por tanto:
+
+
+No consideres que estas 16 pantallas representan la totalidad del proyecto.
+
+No intentes completar módulos cuyos diseños todavía no has recibido.
+
+No inventes pantallas para anticipar futuras transferencias.
+
+Prepara una arquitectura que permita incorporar las siguientes pantallas sin tener que reconstruir la aplicación.
+
+Conserva el trabajo realizado para que las siguientes transferencias puedan integrarse en el mismo proyecto.
+3. Fidelidad a los diseños
+Analiza cuidadosamente cada pantalla recibida y respeta los diseños aprobados en Google Stitch.
+Conserva, en la medida de lo posible:
+
+
+Distribución y composición visual.
+
+Colores y fondos.
+
+Tipografías y jerarquías.
+
+Textos y etiquetas.
+
+Fotografías e ilustraciones.
+
+Iconos y elementos gráficos.
+
+Botones, tarjetas, espacios y componentes.
+
+Navegación y relaciones entre pantallas.
+No rediseñes la interfaz por iniciativa propia. No sustituyas elementos aprobados por alternativas genéricas. No simplifiques visualmente los diseños sin una razón técnica justificada.
+Si detectas inconsistencias, elementos incompletos o problemas de implementación, identifícalos antes de realizar cambios importantes.
+4. Identidad visual aprobada
+Utiliza esta paleta:
+
+
+Fondo marfil rosado: #FFF8F5
+
+Superficie blanca: #FFFFFF
+
+Rosa suave: #FFF0F3
+
+Frambuesa: #D94F7D
+
+Coral: #F47F72
+
+Ciruela oscuro: #612342
+
+Champagne: #F5D9A9
+Tipografías:
+
+
+Cormorant para titulares.
+
+PT Sans para textos.
+
+Spline Sans Mono para elementos técnicos.
+La estética debe ser editorial, premium, elegante, cálida y femenina.
+Mantén coherencia con los diseños originales. No conviertas toda la interfaz en una sucesión de tarjetas genéricas.
+5. Construcción técnica
+Construye la aplicación utilizando:
+
+
+React.
+
+TypeScript.
+
+Componentes reutilizables.
+
+Una estructura de archivos organizada.
+
+Navegación funcional entre las pantallas recibidas.
+
+Diseño adaptable a dispositivos móviles y escritorio.
+La aplicación debe ser funcional, no una colección de imágenes estáticas o simples maquetas.
+Identifica qué elementos necesitan interactividad y programa las funciones que estén suficientemente definidas por los diseños y las especificaciones disponibles.
+No simules funcionalidades que todavía no estén implementadas.
+6. Arquitectura preparada para futuras transferencias
+Desde el comienzo, organiza el proyecto para que puedan incorporarse nuevos bloques de pantallas.
+Separa adecuadamente:
+
+
+Componentes visuales.
+
+Pantallas.
+
+Navegación.
+
+Lógica de funcionamiento.
+
+Datos y contenidos.
+
+Estilos y sistema visual.
+Evita duplicar componentes y código.
+Cuando recibas los siguientes bloques, deberás integrarlos en la estructura existente, reutilizando los componentes y conservando las funcionalidades ya construidas.
+No crees un proyecto nuevo ni reemplaces innecesariamente el trabajo anterior durante las siguientes transferencias.
+7. Restricciones importantes
+
+
+No utilices Gemini API, OpenAI API ni servicios externos de inteligencia artificial de pago.
+
+No implementes registro mediante correo electrónico, contraseña o número telefónico.
+
+La identificación del usuario debe realizarse mediante nombre o apodo, según los diseños.
+
+La información del usuario debe guardarse localmente cuando corresponda.
+
+No añadas fotografías, ilustraciones, pantallas o módulos que no estén incluidos en los diseños recibidos.
+
+No inventes contenidos educativos.
+
+No atribuyas a la aplicación capacidades de análisis automático mediante inteligencia artificial.
+
+No elimines elementos aprobados por razones de simplificación.
+8. Alcance de esta primera entrega
+Tu tarea ahora es analizar e implementar la primera transferencia de 16 pantallas.
+Antes de programar, identifica:
+
+
+Qué pantallas has recibido.
+
+Qué función cumple cada una.
+
+Qué relaciones existen entre ellas.
+
+Qué elementos se repiten y pueden convertirse en componentes reutilizables.
+
+Qué interacciones pueden implementarse con la información disponible.
+
+Qué elementos dependen de pantallas o contenidos que todavía no han sido transferidos.
+Después, construye la primera parte funcional de la aplicación.
+No intentes completar toda la aplicación en esta etapa.
+9. Verificación
+Al terminar:
+
+
+Ejecuta la aplicación.
+
+Comprueba que las pantallas implementadas se visualicen correctamente.
+
+Verifica la navegación y las interacciones disponibles.
+
+Comprueba la adaptación a diferentes tamaños de pantalla.
+
+Revisa que no existan errores importantes de compilación o ejecución.
+
+Comprueba que se haya conservado la identidad visual aprobada.
+10. Informe final
+Al finalizar esta primera transferencia, explícame claramente:
+
+
+Qué pantallas recibiste e implementaste.
+
+Qué funcionalidades ya están operativas.
+
+Qué funcionalidades todavía son visuales o están pendientes.
+
+Qué componentes y estructura técnica creaste.
+
+Qué problemas o limitaciones encontraste.
+
+Cómo quedó preparado el proyecto para recibir el siguiente bloque de pantallas.
+Instrucción final: trabaja exclusivamente con los diseños y la información disponibles en esta primera transferencia. Construye una base funcional, fiel a Google Stitch y preparada para crecer. Conserva el proyecto y su código para continuar posteriormente con los siguientes bloques. You can hotlink images from the html
